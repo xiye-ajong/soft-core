@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>為什麼練核心不是把肚子練硬，而是「先彈震、再柔腹」？｜西也阿中・四全之道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice-cyan: #B9DCE3;
+    --ice-cyan-soft: #D7EAEF;
+    --celadon: #B7CCB4;
+    --ivory: #F6F3EC;
+    --oat: #DDD4C3;
+    --sand: #EAE0CE;
+    --cinnabar: #C85A44;
+    --ink: #1C1E21;
+    --ink-muted: #4A5056;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--ivory);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(28,30,33,0.06) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Upper Menu Bar */
+  .top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(28, 30, 33, 0.08);
+  }
+
+  .brand-pill {
+    font-family: 'Noto Serif TC', serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-menu {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(28, 30, 33, 0.14);
+  }
+
+  .menu-btn {
+    background: transparent;
+    border: 1px solid rgba(28, 30, 33, 0.18);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .menu-btn:hover, .menu-btn.active {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+  }
+
+  .menu-btn.accent-btn {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+    font-weight: 700;
+  }
+
+  .menu-btn.accent-btn:hover, .menu-btn.accent-btn.active {
+    background: var(--cinnabar);
+    color: var(--ivory);
+  }
+
+  /* Bottom-Left Navigation */
+  .bottom-left-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 60;
+    background: rgba(246, 243, 236, 0.94);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(28, 30, 33, 0.18);
+    box-shadow: 0 4px 16px rgba(28, 30, 33, 0.06);
+  }
+
+  .nav-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    background: var(--ivory);
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--ivory);
+  }
+
+  .nav-arrow:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+  }
+
+  .page-counter {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    min-width: 68px;
+    text-align: center;
+  }
+
+  .progress-bar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    height: 3px;
+    background: var(--cinnabar);
+    z-index: 61;
+    transition: width 0.3s ease;
+  }
+
+  /* Speaker Notes Drawer */
+  .notes-drawer {
+    position: fixed;
+    top: 76px;
+    right: 24px;
+    width: min(420px, calc(100vw - 48px));
+    max-height: calc(100vh - 170px);
+    background: rgba(246, 243, 236, 0.97);
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 22px 24px;
+    z-index: 55;
+    box-shadow: 0 16px 40px rgba(28, 30, 33, 0.14);
+    overflow-y: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+  }
+
+  .notes-drawer.open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(28, 30, 33, 0.12);
+  }
+
+  .notes-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+
+  .notes-close {
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--ink-muted);
+    padding: 2px 8px;
+  }
+
+  .notes-content {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+
+  .notes-content p + p {
+    margin-top: 12px;
+  }
+
+  /* Slides */
+  .deck {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 92px 7vw 96px 7vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .bg-cyan {
+    background: linear-gradient(180deg, var(--ice-cyan) 0%, var(--ice-cyan-soft) 72%, var(--celadon) 100%);
+  }
+  .bg-ivory { background: var(--ivory); }
+  .bg-celadon-soft {
+    background: linear-gradient(135deg, var(--ivory) 0%, #EDF3EE 100%);
+  }
+
+  .tag-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1.5px solid var(--ink);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--cinnabar);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.28;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .subtitle {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 860px;
+  }
+
+  .split-wide-img {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 44px;
+    align-items: center;
+    height: 100%;
+    max-height: 76vh;
+  }
+
+  .card-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .cink-card {
+    background: var(--ivory);
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    border-radius: 22px;
+    padding: 32px 34px;
+    box-shadow: 0 8px 24px rgba(28, 30, 33, 0.04);
+  }
+
+  .cink-card.accent {
+    background: var(--ice-cyan-soft);
+    border-color: var(--ink);
+  }
+
+  .cink-card.warn {
+    background: #FDF5F2;
+    border-color: var(--cinnabar);
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+
+  .accent-text { color: var(--cinnabar); }
+
+  .card-kpi {
+    font-size: clamp(1.25rem, 1.8vw, 1.58rem);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .big-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .big-list li {
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.48;
+    padding-left: 28px;
+    position: relative;
+  }
+
+  .big-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cinnabar);
+  }
+
+  .quote-box {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.2rem, 1.65vw, 1.45rem);
+    padding: 12px 16px;
+    background: var(--sand);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 14px;
+  }
+
+  .img-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    max-height: 70vh;
+  }
+
+  .img-frame img {
+    max-width: 100%;
+    max-height: 68vh;
+    object-fit: contain;
+    border-radius: 18px;
+    border: 1.5px solid rgba(28, 30, 33, 0.16);
+    box-shadow: 0 12px 32px rgba(28, 30, 33, 0.08);
+    background: var(--ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .section-menu { display: none; }
+    .tool-menu { border-left: none; padding-left: 0; margin-left: 0; }
+  }
+
+  @media (max-width: 860px) {
+    .split-wide-img, .card-grid-2 {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .img-frame img { max-height: 36vh; }
+    .slide { padding: 80px 24px 92px 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upper Menu -->
+  <header class="top-nav">
+    <a href="https://xiye-ajong.github.io/" class="brand-pill" style="text-decoration:none;">
+      <span class="brand-dot"></span>
+      <span>四全之道 · 總目錄</span>
+    </a>
+    <div class="nav-right">
+      <nav class="section-menu" id="sectionMenu">
+        <button class="menu-btn active" data-goto="0">封面</button>
+        <button class="menu-btn" data-goto="1">核心理念</button>
+        <button class="menu-btn" data-goto="2">七式總覽</button>
+        <button class="menu-btn" data-goto="3">立姿四式</button>
+        <button class="menu-btn" data-goto="6">墊上三式</button>
+      </nav>
+      <div class="tool-menu">
+        <button class="menu-btn accent-btn" id="notesBtn">講稿</button>
+        <button class="menu-btn" id="fsBtn">全螢幕</button>
+      </div>
+    </div>
+  </header>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="演講講稿">
+    <div class="notes-header">
+      <span class="notes-title" id="notesTitle">第 01 頁講稿</span>
+      <button class="notes-close" id="notesClose" aria-label="關閉講稿">✕</button>
+    </div>
+    <div class="notes-content" id="notesContent"></div>
+  </aside>
+
+  <!-- Slides -->
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide bg-cyan active" data-note="很多人練核心只做僵硬的仰臥起坐，結果肚子越練越緊、下背越練越痠。「西也周天柔腹功」採用剛柔並濟的七式設計：先以四組立姿彈震與交叉協調打開氣血循環，再轉入三組墊上深層柔腹與等長鎖核，讓腹部既柔軟有彈性、又能穩穩撐住中軸。">
+      <span class="tag-pill">四全之道 · 周天柔腹</span>
+      <h1>為什麼練核心不是把肚子練硬，而是「先彈震、再柔腹」？</h1>
+      <p class="subtitle">西也周天柔腹功 × 立姿四式彈震 × 墊上三式鎖核</p>
+      <p style="margin-top: 32px; font-family: 'Noto Serif TC', serif; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--ink); letter-spacing: 0.08em;">作者：西也阿中</p>
+      <p style="margin-top: 8px; font-family: 'Noto Serif TC', serif; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; color: var(--ink-muted); letter-spacing: 0.1em;">「靈魂、能量、內氣、菌叢」四全之道</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide bg-celadon-soft" data-note="為什麼要分前半段立姿彈震、後半段墊上柔腹？因為前半段透過開閤跳、對角交叉、跳繩與丁卡跳，先啟動全身筋膜彈性、小腿靜脈幫浦與淋巴回流，把僵硬的軀幹震開；後半段再轉入仰臥下肢升降、肘碰大腿與棒式，在氣血充沛時把 360 度腹內壓穩穩收束進中軸，做到「有彈性而不僵硬」。">
+      <span class="tag-pill">剛柔並濟</span>
+      <h2>先震開循環，再收束中軸腹壓</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">前半段</span> 立姿彈震喚醒</div>
+          <p class="card-kpi">打開肩髖、啟動對角協調<br>促進下肢幫浦與淋巴回流</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">後半段</span> 墊上深層柔腹</div>
+          <p class="card-kpi">離心控制 ＋ 斜腹旋轉 ＋ 等長鎖核<br>建立 360° 有彈性的腹內壓</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide bg-ivory" data-note="七式完整目標課表：立姿四式依序為四肢開閤跳躍 66 下、對角手碰腳掌肘碰大腿 66 下、跳繩 150 下、丁卡跳 128 下；墊上三式依序為仰臥下肢升降 66 下、仰臥肘碰大腿 66 下、棒式 150 秒。體能疲勞時可分段累計，以動作精準不代償為優先。">
+      <span class="tag-pill">完整七式課表</span>
+      <h2>立姿四式 → 墊上三式</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">立姿</span> 動態彈震四式</div>
+          <ul class="big-list">
+            <li>四肢開閤跳躍 <strong>66</strong></li>
+            <li>對角手碰腳掌肘碰大腿 <strong>66</strong></li>
+            <li>跳繩 <strong>150</strong> · 丁卡跳 <strong>128</strong></li>
+          </ul>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">墊上</span> 柔腹鎖核三式</div>
+          <ul class="big-list">
+            <li>仰臥下肢升降 <strong>66</strong></li>
+            <li>仰臥肘碰大腿 <strong>66</strong></li>
+            <li>棒式 <strong>150 秒</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide bg-celadon-soft" data-note="前半段立姿四式連環示範：由左至右依序是四肢開閤跳躍、對角手碰腳掌肘碰大腿、跳繩與丁卡跳。全程落地以前腳掌輕盈緩衝、膝蓋微屈吸收衝擊，切忌腳跟重砸地面。">
+      <div class="split-wide-img">
+        <div>
+          <span class="tag-pill">前半段 · 立姿四式</span>
+          <h2>彈震心肺 × 交叉協調</h2>
+          <ul class="big-list">
+            <li><strong>1. 開閤跳躍 66</strong>：肩髖同步暖機</li>
+            <li><strong>2. 對角碰觸 66</strong>：軀幹交叉協調</li>
+            <li><strong>3. 跳繩 150</strong>：足弓與小腿幫浦</li>
+            <li><strong>4. 丁卡跳 128</strong>：垂直微震回流</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/roufu_standing_cink.jpg?v=1" alt="西也周天柔腹功前半段立姿四式示意圖">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide bg-ivory" data-note="第 1 式四肢開閤跳躍（66 下）：前腳掌先觸地微彎緩衝、肩膀下沉不聳肩、膝蓋不內扣。第 2 式對角手碰腳掌肘碰大腿（66 下）：活化腹內外斜肌、腰大肌、髂肌與胸腰筋膜；每次交叉抬腿碰觸時短促吐氣收腹，靠核心主動抬腿，不彎腰駝背去遷就腳掌。">
+      <span class="tag-pill">立姿 · 第 1–2 式</span>
+      <h2>開閤暖機 × 對角交叉啟動</h2>
+      <div class="card-grid-2">
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">01</span> 四肢開閤跳躍 · 66</div>
+          <div class="quote-box">前腳掌輕盈緩衝</div>
+          <p class="card-kpi">肩髖同步開展、膝蓋微屈<br>保持 2 拍節奏、不聳肩憋氣</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">02</span> 對角手碰腳掌肘碰大腿 · 66</div>
+          <div class="quote-box">斜腹 × 髂腰肌交叉</div>
+          <p class="card-kpi">中軸挺拔微轉、主動抬腿<br>每次碰觸時短促吐氣收腹</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide bg-celadon-soft" data-note="第 3 式跳繩（150 下）：雙肘貼近肋骨、手腕畫小圓，前腳掌點地跳起 2–3 公分即可，強化小腿靜脈回流幫浦。第 4 式丁卡跳（128 下）：全身放鬆具彈性垂直微跳，膝蓋如彈簧吸收反彈，感受微震傳導至骨盆與腹腔，吐氣時讓橫膈膜與內臟隨之鬆開。">
+      <span class="tag-pill">立姿 · 第 3–4 式</span>
+      <h2>足底彈性 × 全身垂直微震</h2>
+      <div class="card-grid-2">
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">03</span> 跳繩 · 150</div>
+          <div class="quote-box">小腿第二心臟幫浦</div>
+          <p class="card-kpi">手腕畫小圓、跳高 2–3 公分<br>感受足弓與阿基里斯腱回彈</p>
+        </div>
+        <div class="cink-card">
+          <div class="card-title"><span class="accent-text">04</span> 丁卡跳 · 128</div>
+          <div class="quote-box">垂直彈震 · 淋巴回流</div>
+          <p class="card-kpi">肩頸放鬆、落地輕巧無聲<br>隨吐氣鬆開橫膈膜與腹腔</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide bg-ivory" data-note="後半段墊上三式：第 5 式仰臥下肢升降（66 下），全程下背緊貼地面不拱腰，下放離心吐氣穩定。第 6 式仰臥肘碰大腿（66 下），雙手輕扶耳側不拉脖子，吐氣捲起胸廓斜向旋轉。第 7 式棒式（150 秒，可分段），頭背臀腳一直線，雙肘輕向腳尖等長微拉、維持均勻深呼吸不憋氣。">
+      <div class="split-wide-img">
+        <div>
+          <span class="tag-pill">後半段 · 墊上三式</span>
+          <h2>深層柔腹 × 等長鎖核</h2>
+          <ul class="big-list">
+            <li><strong>5. 仰臥下肢升降 66</strong>：下背貼地、離心控腿</li>
+            <li><strong>6. 仰臥肘碰大腿 66</strong>：輕扶耳側、胸廓旋轉</li>
+            <li><strong>7. 棒式 150 秒</strong>：360° 腹內壓中軸整合</li>
+          </ul>
+        </div>
+        <div class="img-frame">
+          <img src="images/roufu_floor_cink.jpg?v=1" alt="西也周天柔腹功後半段墊上三式示意圖">
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide bg-cyan" data-note="操作防代償三關鍵：下肢升降時下背絕不懸空（可微屈膝）；肘碰大腿時不硬拉頸部；棒式時不塌腰不翹臀、維持深長呼吸。練完建議仰臥屈膝放鬆 30 秒，雙手輕捂下腹做 3 次深慢腹式呼吸，讓心率與腹壓平穩歸零。">
+      <span class="tag-pill">防代償 × 收尾心法</span>
+      <h2>精準不代償，練後靜息歸零</h2>
+      <div class="card-grid-2">
+        <div class="cink-card warn">
+          <div class="card-title"><span class="accent-text">三大防代償</span></div>
+          <p class="card-kpi">下肢升降：下背貼地不拱腰<br>肘碰大腿：不拉脖子 · 棒式：不塌腰</p>
+        </div>
+        <div class="cink-card accent">
+          <div class="card-title"><span class="accent-text">練後收尾</span> 30 秒歸零</div>
+          <p class="card-kpi">仰臥屈膝、雙手輕捂下腹<br>3 次深慢腹式呼吸平穩心率</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom-Left Navigation -->
+  <div class="bottom-left-nav">
+    <button class="nav-arrow" id="prevBtn" aria-label="上一頁">←</button>
+    <span class="page-counter" id="pageCounter">01 / 08</span>
+    <button class="nav-arrow" id="nextBtn" aria-label="下一頁">→</button>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCounter = document.getElementById('pageCounter');
+  const progressBar = document.getElementById('progressBar');
+  const menuBtns = Array.from(document.querySelectorAll('.menu-btn[data-goto]'));
+  const fsBtn = document.getElementById('fsBtn');
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesContent = document.getElementById('notesContent');
+
+  let current = 0;
+  const total = slides.length;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+
+    const curStr = String(current + 1).padStart(2, '0');
+    const totStr = String(total).padStart(2, '0');
+    pageCounter.textContent = `${curStr} / ${totStr}`;
+    progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    notesTitle.textContent = `第 ${curStr} 頁講稿`;
+    notesContent.innerHTML = `<p>${slides[current].dataset.note || ''}</p>`;
+
+    let activeSection = 0;
+    menuBtns.forEach(btn => {
+      const target = Number(btn.dataset.goto);
+      if (current >= target) activeSection = target;
+    });
+    menuBtns.forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.goto) === activeSection);
+    });
+  }
+
+  function go(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    render();
+  }
+
+  function toggleNotes() {
+    const isOpen = notesDrawer.classList.toggle('open');
+    notesBtn.classList.toggle('active', isOpen);
+  }
+
+  function toggleFullscreen() {
+    const docEl = document.documentElement;
+    const req = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (req) {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        req.call(docEl).catch(() => toggleZenMode());
+      } else {
+        exit?.call(document);
+      }
+    } else {
+      toggleZenMode();
+    }
+  }
+
+  function toggleZenMode() {
+    const zen = document.body.classList.toggle('zen-mode');
+    fsBtn.textContent = zen ? '恢復選單' : '全螢幕';
+    document.querySelector('.brand-pill').style.display = zen ? 'none' : 'flex';
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    fsBtn.textContent = document.webkitFullscreenElement ? '退出全螢幕' : '全螢幕';
+  });
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+  notesBtn.addEventListener('click', toggleNotes);
+  notesClose.addEventListener('click', toggleNotes);
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  menuBtns.forEach(btn => {
+    btn.addEventListener('click', () => go(Number(btn.dataset.goto)));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key.toLowerCase() === 'n') {
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      toggleFullscreen();
+    }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) go(current + 1);
+    if (diff > 50) go(current - 1);
+  }, { passive: true });
+
+  render();
+</script>
+</body>
+</html>
